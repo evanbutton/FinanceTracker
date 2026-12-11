@@ -1,0 +1,7 @@
+file,Member Number,Statement Period,Primary Savings Credit Amount,Primary Savings Debit Amount,Primary Savings Balance,Advantage Checking Credit Amount,Advantage Checking Debit Amount,Advantage Checking Balance,Reserve Line of Credit Credit Amount,Reserve Line of Credit Debit Amount,Reserve Line of Credit Balance,Recreational Credit Amount,Recreational Debit Amount,Recreational Balance
+dummy-statement-2025-01.pdf,000-TEST-4821,01/01/2025 - 01/31/2025,367.83,0.00,4567.83,4341.79,2126.01,4065.78,67.35,0.00,532.65,80.24,0.00,980.24
+dummy-statement-2025-02.pdf,000-TEST-4821,02/01/2025 - 02/28/2025,323.11,0.00,4890.94,4554.91,2150.97,6469.72,89.05,156.99,600.59,139.39,106.34,1013.29
+dummy-statement-2025-03.pdf,000-TEST-4821,03/01/2025 - 03/31/2025,331.67,692.54,4530.07,4437.71,2175.17,8732.26,52.38,0.00,548.21,90.45,0.00,1103.74
+dummy-statement-2025-04.pdf,000-TEST-4821,04/01/2025 - 04/30/2025,441.07,0.00,4971.14,4421.71,2215.32,10938.65,72.98,0.00,475.23,114.39,200.02,1018.11
+dummy-statement-2025-05.pdf,000-TEST-4821,05/01/2025 - 05/31/2025,449.91,0.00,5421.05,4426.43,2141.85,13223.23,76.73,264.69,663.19,117.98,200.08,936.01
+dummy-statement-2025-06.pdf,000-TEST-4821,06/01/2025 - 06/30/2025,369.62,778.31,5012.36,4410.80,2286.47,15347.56,78.06,0.00,585.13,123.53,0.00,1059.54
