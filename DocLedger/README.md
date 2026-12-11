@@ -40,6 +40,11 @@ If uploads time out, set `Ollama:Model` in `src/DocLedger.Api/appsettings.json` 
 Activity rows are read directly from the statement text and sorted by keyword rules in `Categories.cs`.
 The model is asked only about descriptions no rule matches. Account headings are listed in `TransactionParser.cs`.
 
+## Statements to CSV
+
+Tabula-style table extraction (`StatementTableExtractor.cs`): no model, nothing saved. Image-only PDFs need a
+text layer first. Rows whose amount disagrees with the running balance are marked `CHECK`.
+
 ## Privacy
 
 - The app only accepts a localhost Ollama address and refuses models named `*cloud`.
@@ -61,6 +66,7 @@ All except auth need `Authorization: Bearer <token>`.
 | GET | `/api/documents?search=&page=&pageSize=` | Search covers file names and source lines |
 | GET, DELETE | `/api/documents/{id}` | |
 | PUT | `/api/documents/{id}/date` | Correct the document date |
+| POST | `/api/tables/csv` | Multipart `files`; returns CSV text and a per-file summary |
 | GET | `/api/transactions?month=yyyy-MM` | Categorized transactions; latest month by default |
 
 ## Limits

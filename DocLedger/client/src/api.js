@@ -72,6 +72,12 @@ export const api = {
 
   transactions: (token, month) => request(`/api/transactions${month ? `?month=${month}` : ''}`, { token }),
 
+  tablesCsv: (token, files) => {
+    const form = new FormData();
+    for (const file of files) form.append('files', file);
+    return request('/api/tables/csv', { method: 'POST', body: form, token });
+  },
+
   listDocuments: (token, { search, page = 1, pageSize = 10 } = {}) => {
     const params = new URLSearchParams({ page, pageSize });
     if (search) params.set('search', search);

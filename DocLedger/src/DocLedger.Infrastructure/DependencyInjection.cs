@@ -37,6 +37,7 @@ public static class DependencyInjection
         services.AddScoped<IFieldService, FieldService>();
         services.AddScoped<IDocumentService, DocumentService>();
         services.AddSingleton<IPdfTextReader, PdfPigTextReader>();
+        services.AddSingleton<IPdfWordReader, PdfPigWordReader>();
 
         var ollama = config.GetSection(OllamaOptions.Section).Get<OllamaOptions>() ?? new OllamaOptions();
         ollama.EnsureLocal();

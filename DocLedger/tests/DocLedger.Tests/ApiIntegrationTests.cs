@@ -129,6 +129,31 @@ public sealed class ApiIntegrationTests : IClassFixture<ApiIntegrationTests.Test
     }
 
     [Fact]
+    public async Task TablesCsv_ReadsRows_AndReportsBadFiles()
+    {
+        var client = await SignedInClientAsync("csv@example.com");
+        var builder = new PdfDocumentBuilder();
+        var font = builder.AddStandard14Font(Standard14Font.Helvetica);
+        var page = builder.AddPage(PageSize.A4);
+        void Text(string text, double x, double y) => page.AddText(text, 10, new PdfPoint(x, y), font);
+        Text("Date", 50, 700); Text("Description", 110, 700); Text("Debit", 360, 700); Text("Balance", 500, 700);
+        Text("Beginning Balance", 110, 680); Text("100.00", 505, 680);
+        Text("01/09", 50, 660); Text("Grocery Market", 110, 660); Text("40.00", 360, 660); Text("60.00", 510, 660);
+        var form = new MultipartFormDataContent
+        {
+            { new ByteArrayContent(builder.Build()), "files", "good.pdf" },
+            { new ByteArrayContent("not a pdf"u8.ToArray()), "files", "bad.pdf" }
+        };
+
+        var response = await client.PostAsync("/api/tables/csv", form);
+        response.EnsureSuccessStatusCode();
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+
+        Assert.Contains("Grocery Market,60.00,40.00,ok", json.RootElement.GetProperty("csv").GetString());
+        Assert.NotNull(json.RootElement.GetProperty("files")[0].GetProperty("error").GetString());
+    }
+
+    [Fact]
     public async Task Users_CannotSeeEachOthersDocuments()
     {
         var alice = await SignedInClientAsync("alice@example.com");

@@ -3,6 +3,7 @@ import { api, loadSession, saveSession } from './api.js';
 import DocumentList from './components/DocumentList.jsx';
 import FieldManager from './components/FieldManager.jsx';
 import CategoryWheel from './components/CategoryWheel.jsx';
+import CsvExport from './components/CsvExport.jsx';
 import Insights from './components/Insights.jsx';
 import LoginForm from './components/LoginForm.jsx';
 import UploadForm from './components/UploadForm.jsx';
@@ -88,6 +89,7 @@ export default function App() {
       <div className="layout">
         <aside className="stack">
           <UploadForm onUpload={(file, signal) => change(() => api.uploadDocument(token, file, signal))} />
+          <CsvExport token={token} onError={fail} />
           <FieldManager
             fields={fields}
             onCreate={(body) => change(() => api.createField(token, body))}
